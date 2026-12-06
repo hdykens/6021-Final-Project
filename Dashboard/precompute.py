@@ -1,3 +1,5 @@
+### CLAUDE CODE WROTE ALL OF THIS CODE
+
 """Train every dashboard model once and save the results to a file.
 
 The hosted dashboard (Streamlit Community Cloud) has a tight memory limit,

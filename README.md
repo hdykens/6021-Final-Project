@@ -34,11 +34,13 @@ Expansive EDA on the Kaggle data titled ["Sleep & Doomscrolling Habits Dataset"]
 This folder will also contain the PowerPoint presentation.
 
 ### 📁[`Dashboard`](./Dashboard) 
-This folder contains all the information pertinent to running the dashboard. To run the dashboard from your terminal, have this folder open and type the below commands. Please note that you only need to run the pip install once.
+This folder contains all the information pertinent to running the dashboard. The dashboard was created with Streamlit and is hosted on Streamlit Community Cloud, with a Github Pages version that embeds the HTML.
 
-    pip install -r Dashboard/requirements.txt
-    
-    python -m streamlit run Dashboard\app.py
+[`app.py`](Dashboard/app.py): This is the file that Streamlit runs. It builds the tabs, text, cards, charts, and tooltips. It also loads the data and the model results and turns them into visuals. It doesn't train any models itself; it gets the results from the other two files.
+
+[`models.py`](Dashboard/models.py): This file contains the code for every model: linear regression, the two logistic regressions, KNN, and hierarchical clustering. Each one is a copy of a group member's notebook, with the same variables, settings, and random seeds. It does the math and hands back plain results (numbers and tables) for app.py to display. When a group member changes a notebook, this is the file has to be updated to match.
+
+[`precompute.py`](Dashboard/precompute.py): This runs all the models in models.py once, which takes about 4 minutes, and saves the results to model_results.pkl. The live app loads that file instead of training the models itself, which keeps it fast and within Streamlit Cloud's memory limit. This must be rerun, and the app rebooted, if models.py changes.
 
 The dashboard is also reachable this link: https://ae-phillips.github.io/6021-Final-Project/. This is the same link that is in the "About" section of this repository.
 

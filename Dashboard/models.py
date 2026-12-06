@@ -1,3 +1,5 @@
+### CLAUDE CODE WROTE ALL OF THIS CODE
+
 """Model code for the dashboard.
 
 Each function reproduces the final model from one of the project
@@ -7,8 +9,8 @@ and returns plain results (numbers and tables) for app.py to plot.
 - run_linear():     03_Lasso_Regularization/Sleep_LR_V1_lasso.ipynb
 - run_logistic():   03_Lasso_Regularization/Lasso_Sleep_MNR_V2.ipynb and
                     03_Lasso_Regularization/Lasso_MVR_Binned_Sleep_Hours_v1.ipynb
-- run_knn():        04_Clustering/knn_no_sleep_vars.ipynb
-- run_clustering(): 04_Clustering/hierarchical_clustering_no_sleep_vars.ipynb
+- run_knn():        04_KNN_and_Hierarchical_Clustering/knn_no_sleep_vars.ipynb
+- run_clustering(): 04_KNN_and_Hierarchical_Clustering/hierarchical_clustering_no_sleep_vars.ipynb
 
 Every model leaves out all of the sleep variables except the one it
 predicts, so no model is built from other measures of sleep.
@@ -627,7 +629,9 @@ def run_logistic(sleep):
         "class_counts": y.map(HOURS_BINS).value_counts().reindex(list(HOURS_BINS.values())),
         "unreg": _logistic_version(_unregularized_candidates(prep), splits,
                                    HOURS_BINS, "val", "train"),
-        "lasso": _logistic_version(lasso, splits, HOURS_BINS, "cv", "fit"),
+        # The notebook picks OvR vs. multinomial by validation log loss
+        # and keeps the winner as fit on the fitting set
+        "lasso": _logistic_version(lasso, splits, HOURS_BINS, "val", "fit"),
     }
 
     return results
